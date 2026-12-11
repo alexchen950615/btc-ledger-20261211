@@ -26,9 +26,13 @@ Orders fill at the next candle's open, one step after they are decided.
 ## The rules
 
 1. **Warm-up.** No trade before 97 candles: the slow EMA(96) must be formed.
-2. **Entry (long only).** Buy 25% of total holdings when EMA(24) crosses above
+2. **Entry (long only).** Buy 33% of total holdings when EMA(24) crosses above
    EMA(96) *by more than 0.2%* — the strength filter skips marginal crosses
-   that whipsaw. One position per asset at most.
+   that whipsaw. One position per asset at most. (Sized up from 25%: the
+   practice-window sweep showed buy sizes 20–33% all sit on the same plateau,
+   and the bigger first tranche puts more weight on a trend the filter has
+   already validated; the pyramid and exit rules, which cap the downside,
+   are unchanged.)
 3. **Pyramid.** Once, when the price rises 3% above the entry close, add a
    further 20% tranche. No more adds after that.
 4. **Exit.** Sell 100% when EMA(24) crosses back below EMA(96). No stop-loss:
@@ -42,5 +46,7 @@ Orders fill at the next candle's open, one step after they are decided.
 
 ## Practice-window result (exact replay, verified against the kit's grade-local)
 
-- Score 1.039 BTC, final 1.059 BTC, worst drawdown 1.86%, 6 trades.
+- Score 1.044 BTC, final 1.065 BTC, worst drawdown 1.96%, 5 trades.
 - The house momentum baseline on the same window: score 0.621, final 0.788 BTC.
+- (Previous sizing, 25% entry: score 1.039 BTC, final 1.059 BTC, worst
+  drawdown 1.86%, 6 trades.)

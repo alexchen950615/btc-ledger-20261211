@@ -3,7 +3,7 @@
 # Strategy (see STRATEGY.md for the reasoning):
 #   - Per asset (ETH, SOL, RAY quoted in BTC), follow the EMA(24) vs EMA(96) cross.
 #     Enter long only when the fast EMA crosses above the slow EMA by more than 0.2%
-#     (a strength filter that skips marginal crosses), with 25% of total holdings.
+#     (a strength filter that skips marginal crosses), with 33% of total holdings.
 #   - Add one pyramid tranche of 20% when the price rises 3% above the entry close.
 #   - Exit everything when the fast EMA crosses back below the slow EMA.
 #   - No position is ever opened before 97 candles (the slow EMA must be formed).
@@ -46,7 +46,7 @@ FEE_NUM = 9970  # afterFee: x * 9970 // 10000 (0.3% fee)
 
 FAST = 24
 SLOW = 96
-BUY_PCT = 25
+BUY_PCT = 33
 PYR_PCT = 20
 THR = 1.002   # entry needs fast EMA above slow EMA by more than 0.2%
 PYR_GAP = 1.03  # pyramid add once price is 3% above the entry close
